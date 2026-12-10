@@ -15,3 +15,11 @@ button:disabled { opacity:.75; cursor:wait; }
 :focus-visible { outline:3px solid var(--slate); outline-offset:2px; }
 @media (min-width:48rem) { main { padding:2rem; } }
 .hp { position:absolute; left:-9999px; }
+
+section { margin-top:2rem; }
+h3 { font-weight:600; color:var(--slate); margin:.5rem 0 0; font-size:1.125rem; }
+figure { margin:1rem 0; }
+img { display:block; max-width:100%; height:auto; border:1px solid var(--slate); border-radius:4px; }
+figcaption { font-size:1rem; color:var(--slate); margin-top:.5rem; line-height:1.5; }
+.links { display:flex; gap:.75rem; flex-wrap:wrap; }
+.links a { display:inline-flex; align-items:center; min-height:2.75rem; padding:0 1.25rem; border:2px solid var(--slate); border-radius:4px; color:var(--slate); font-weight:600; text-decoration:none; }
