@@ -53,12 +53,42 @@ function ContactForm() {
   )
 }
 
+function Work() {
+  return (
+    <section>
+      <h2>Work</h2>
+      <h3>BulkAroma Price Intelligence</h3>
+      <p>
+        Staff at BulkAroma were checking prices of raw perfume chemicals on three supplier websites by hand,
+        converting each to INR and comparing one chemical at a time. I built a site that does the comparison for the
+        person buying the chemicals, and it shows the total cost for the quantity needed, not just the price per 100g.
+      </p>
+      <figure>
+        <a href="/work/bulkaroma-best-value.png" target="_blank" rel="noopener noreferrer" aria-label="Open the screenshot full size">
+        <img
+          src="/work/bulkaroma-best-value.png"
+          width="1265"
+          height="405"
+          loading="lazy"
+          alt="Best value card for 750g of benzyl salicylate: Fraterworks, 2 packs of 500g, about 11,054 rupees, with 250g excess."
+        />
+        </a>
+        <figcaption>Buying 750g of benzyl salicylate: the site picks Fraterworks and shows 2 packs of 500g, 250g left over. Tap the image to see it full size.</figcaption>
+      </figure>
+      <p className="links">
+        <a href="https://priceintelligence-pi.vercel.app" target="_blank" rel="noopener noreferrer">Live demo</a>
+        <a href="https://github.com/50tan/BulkAroma" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+      </p>
+    </section>
+  )
+}
+
 function App() {
   return (
     <main>
       <h1>Goje Tanishq</h1>
       <p>I turn messy real-world data problems into working web apps.</p>
-      <small>Portfolio coming soon.</small>
+      <Work />
       <ContactForm />
     </main>
   )
