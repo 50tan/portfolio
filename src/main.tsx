@@ -1,5 +1,57 @@
+import { useState, type FormEvent } from 'react'
 import { createRoot } from 'react-dom/client'
 import './style.css'
+
+const URL_ = import.meta.env.VITE_SUPABASE_URL as string
+const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string
+
+function ContactForm() {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    const form = e.currentTarget
+    const data = new FormData(form)
+    if (data.get('website')) return // honeypot: real people leave this hidden field empty
+    setStatus('sending')
+    try {
+      const res = await fetch(`${URL_}/rest/v1/portfolio_messages`, {
+        method: 'POST',
+        headers: {
+          apikey: KEY,
+          Authorization: `Bearer ${KEY}`,
+          'Content-Type': 'application/json',
+          Prefer: 'return=minimal',
+        },
+        body: JSON.stringify({
+          name: data.get('name'),
+          email: data.get('email'),
+          message: data.get('message'),
+        }),
+      })
+      if (!res.ok) throw new Error(String(res.status))
+      form.reset()
+      setStatus('sent')
+    } catch {
+      setStatus('error')
+    }
+  }
+
+  return (
+    <form onSubmit={onSubmit}>
+      <h2>Say hello</h2>
+      <label>Name<input name="name" required maxLength={100} /></label>
+      <label>Email<input name="email" type="email" required maxLength={200} /></label>
+      <label>Message<textarea name="message" required maxLength={2000} rows={4} /></label>
+      <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hp" />
+      <button disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Send'}</button>
+      <p role="status">
+        {status === 'sent' && 'Thanks, your message reached me.'}
+        {status === 'error' && 'Something went wrong. Please try again.'}
+      </p>
+    </form>
+  )
+}
 
 function App() {
   return (
@@ -7,6 +59,7 @@ function App() {
       <h1>Goje Tanishq</h1>
       <p>I turn messy real-world data problems into working web apps.</p>
       <small>Portfolio coming soon.</small>
+      <ContactForm />
     </main>
   )
 }
