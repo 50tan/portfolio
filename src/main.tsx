@@ -106,6 +106,9 @@ function App() {
         </ul>
       </section>
       <Work />
+      <p>
+        Prefer email? <a href="mailto:9c.gojetanishq@gmail.com">9c.gojetanishq@gmail.com</a>
+      </p>
       <ContactForm />
     </main>
   )
