@@ -63,6 +63,13 @@ function Work() {
         converting each to INR and comparing one chemical at a time. I built a site that does the comparison for the
         person buying the chemicals, and it shows the total cost for the quantity needed, not just the price per 100g.
       </p>
+      <ul className="stats" aria-label="BulkAroma Price Intelligence in numbers">
+        <li><strong>3</strong> supplier sites compared</li>
+        <li><strong>1,884</strong> materials</li>
+        <li><strong>2,472</strong> supplier products</li>
+        <li><strong>15,086</strong> size variants</li>
+        <li><strong>354</strong> materials found at more than one supplier</li>
+      </ul>
       <figure>
         <a href="/work/bulkaroma-best-value.png" target="_blank" rel="noopener noreferrer" aria-label="Open the screenshot full size">
         <img
@@ -87,8 +94,21 @@ function App() {
   return (
     <main>
       <h1>Goje Tanishq</h1>
-      <p>I turn messy real-world data problems into working web apps.</p>
+      <p className="lead">I turn messy real-world data problems into working web apps.</p>
+      <section>
+        <h2>About</h2>
+        <p>
+          I'm a third-year B.Tech CSE (AI/ML) student in India. I build full-stack apps and ship them live, and I check
+          the results by hand instead of trusting them blindly.
+        </p>
+        <ul className="skills" aria-label="Skills">
+          <li>React</li><li>TypeScript</li><li>Python</li><li>Supabase</li><li>Vercel</li>
+        </ul>
+      </section>
       <Work />
+      <p>
+        Prefer email? <a href="mailto:9c.gojetanishq@gmail.com">9c.gojetanishq@gmail.com</a>
+      </p>
       <ContactForm />
     </main>
   )
