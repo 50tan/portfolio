@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react'
 import { useState, type FormEvent } from 'react'
 import { createRoot } from 'react-dom/client'
 import './style.css'
@@ -110,6 +111,10 @@ function App() {
         Prefer email? <a href="mailto:9c.gojetanishq@gmail.com">9c.gojetanishq@gmail.com</a>
       </p>
       <ContactForm />
+      <footer>
+        <small>© Goje Tanishq</small>
+      </footer>
+      <Analytics />
     </main>
   )
 }
