@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { createRoot } from 'react-dom/client'
 import './style.css'
 
@@ -6,13 +6,20 @@ const URL_ = import.meta.env.VITE_SUPABASE_URL as string
 const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string
 
 function ContactForm() {
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error' | 'empty'>('idle')
+  const busy = useRef(false) // blocks a second submit in the same tick, before the button re-renders as disabled
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const form = e.currentTarget
     const data = new FormData(form)
     if (data.get('website')) return // honeypot: real people leave this hidden field empty
+    if (busy.current) return
+    const name = String(data.get('name') ?? '').trim()
+    const email = String(data.get('email') ?? '').trim()
+    const message = String(data.get('message') ?? '').trim()
+    if (!name || !message) { setStatus('empty'); return } // "required" accepts spaces only
+    busy.current = true
     setStatus('sending')
     try {
       const res = await fetch(`${URL_}/rest/v1/portfolio_messages`, {
@@ -24,9 +31,9 @@ function ContactForm() {
           Prefer: 'return=minimal',
         },
         body: JSON.stringify({
-          name: data.get('name'),
-          email: data.get('email'),
-          message: data.get('message'),
+          name,
+          email,
+          message,
         }),
       })
       if (!res.ok) throw new Error(String(res.status))
@@ -34,6 +41,8 @@ function ContactForm() {
       setStatus('sent')
     } catch {
       setStatus('error')
+    } finally {
+      busy.current = false
     }
   }
 
@@ -47,7 +56,8 @@ function ContactForm() {
       <button disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Send'}</button>
       <p role="status">
         {status === 'sent' && 'Thanks, your message reached me.'}
-        {status === 'error' && 'Something went wrong. Please try again.'}
+        {status === 'empty' && 'Please fill in your name and a message.'}
+        {status === 'error' && 'My message service is not answering right now. Please email me instead (address above).'}
       </p>
     </form>
   )
