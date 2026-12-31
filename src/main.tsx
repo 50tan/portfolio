@@ -106,6 +106,11 @@ function App() {
     <main>
       <h1>Goje Tanishq</h1>
       <p className="lead">I turn messy real-world data problems into working web apps.</p>
+      <nav className="links" aria-label="Profiles">
+        <a href="https://www.linkedin.com/in/gojetanishq" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/50tan" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="/cv.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+      </nav>
       <section>
         <h2>About</h2>
         <p>
@@ -117,6 +122,16 @@ function App() {
         </ul>
       </section>
       <Work />
+      <section>
+        <h2>Writing and capstone</h2>
+        <p>
+          My FlyRank machine learning capstone on picking which pages to refresh is written up as a short paper.
+          Later posts will go here.
+        </p>
+        <p className="links">
+          <a href="https://50tan.github.io/FlyRank-ML/" target="_blank" rel="noopener noreferrer">Read the paper</a>
+        </p>
+      </section>
       <p>
         Prefer email? <a href="mailto:9c.gojetanishq@gmail.com">9c.gojetanishq@gmail.com</a>
       </p>
