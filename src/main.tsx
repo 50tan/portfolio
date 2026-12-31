@@ -109,6 +109,7 @@ function App() {
       <nav className="links" aria-label="Profiles">
         <a href="https://www.linkedin.com/in/gojetanishq" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://github.com/50tan" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="/cv.pdf" target="_blank" rel="noopener noreferrer">CV</a>
       </nav>
       <section>
         <h2>About</h2>
